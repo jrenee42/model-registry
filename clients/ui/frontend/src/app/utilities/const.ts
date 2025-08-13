@@ -1,6 +1,13 @@
 import { DeploymentMode, asEnumMember } from 'mod-arch-core';
 import { Theme } from 'mod-arch-kubeflow';
 
+function parseBooleanEnv(value: string | undefined, defaultValue = false): boolean {
+  if (value == null) {
+    return defaultValue;
+  }
+  return value.trim().toLowerCase() === 'true';
+}
+
 const STYLE_THEME = asEnumMember(process.env.STYLE_THEME, Theme) || Theme.Patternfly;
 const DEPLOYMENT_MODE =
   asEnumMember(process.env.DEPLOYMENT_MODE, DeploymentMode) || DeploymentMode.Federated;
@@ -13,6 +20,7 @@ const MANDATORY_NAMESPACE = process.env.MANDATORY_NAMESPACE || undefined;
 const URL_PREFIX = '/model-registry';
 const BFF_API_VERSION = 'v1';
 const COMPANY_URI = process.env.COMPANY_URI || 'oci://kubeflow.io';
+const EXPERIMENTATION = parseBooleanEnv(process.env.EXPERIMENTATION);
 
 export {
   STYLE_THEME,
@@ -26,6 +34,7 @@ export {
   BFF_API_VERSION,
   MANDATORY_NAMESPACE,
   COMPANY_URI,
+  EXPERIMENTATION,
 };
 
 export const FindAdministratorOptions = [
